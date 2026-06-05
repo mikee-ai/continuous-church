@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Continuous Church</title>
+
+    <!-- Emoji Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛪️</text></svg>">
+
+    <!-- Social Sharing Meta Tags -->
+    <meta property="og:title" content="The Continuous Church">
+    <meta property="og:description" content="Blueprint & Ecosystem Viewer">
+    <meta property="og:image" content="https://continuous.church/slides/slide_001.jpg">
+    <meta property="og:url" content="https://continuous.church/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://continuous.church/slides/slide_001.jpg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0f172a;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .slide-container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 200px;
+            padding-top: 2rem;
+        }
+
+        .slide-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-radius: 8px;
+        }
+
+        .slide-video {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-radius: 8px;
+            background: black;
+        }
+
+        .media-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            z-index: 50;
+            box-shadow: 0 -10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .playlist-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .playlist-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .playlist-btn.active {
+            background-color: #10b981;
+            /* emerald-500 */
+            border-color: #34d399;
+            /* emerald-400 */
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Hide scrollbar for the horizontal playlist */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-900 font-sans antialiased text-white">
+
+    <!-- Slide Container -->
+    <main class="slide-container px-4" id="slide-container">
+        <!-- Slides and videos will be injected here by JS -->
+    </main>
+
+    <!-- Sticky Media Bar (Slim & Compact) -->
+    <div class="media-bar flex flex-col md:flex-row items-center justify-between gap-4" id="media-bar">
+
+        <!-- Now Playing & Player -->
+        <div class="flex-1 flex flex-col md:flex-row items-center gap-4 w-full md:w-auto">
+            <a href="https://www.instagram.com/continuous.church/" target="_blank" rel="noopener noreferrer"
+                id="now-playing-title"
+                class="text-pink-400 hover:text-pink-300 font-semibold text-sm whitespace-nowrap flex items-center transition-colors">
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                </svg>
+                DM us on IG
+            </a>
+            <audio id="media-player" controls preload="metadata" controlsList="nodownload" class="w-full h-10">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+
+        <!-- Horizontal Playlist -->
+        <div id="playlist" class="flex flex-row gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-hide">
+            <!-- Audio playlist buttons will be injected here -->
+        </div>
+
+    </div>
+
+    <script>
+        const slideContainer = document.getElementById('slide-container');
+        const maxSlidesToTry = 200;
+
+        async function loadSlides() {
+            let loadedCount = 0;
+            for (let i = 1; i <= maxSlidesToTry; i++) {
+
+                // Inject first video before the first slide
+                if (i === 1) {
+                    const vid1 = document.createElement('video');
+                    vid1.src = "./media/The_Continuous_Church_Model.mp4";
+                    vid1.className = "slide-video";
+                    vid1.controls = true;
+                    slideContainer.appendChild(vid1);
+                }
+
+                // Inject second video before the first slide of the second deck (Slide 16)
+                if (i === 16) {
+                    const vid2 = document.createElement('video');
+                    vid2.src = "./media/The_Continuous_Church_Model (1).mp4";
+                    vid2.className = "slide-video";
+                    vid2.controls = true;
+                    slideContainer.appendChild(vid2);
+                }
+
+                const slidenum = i.toString().padStart(3, '0');
+                const src = `./slides/slide_${slidenum}.jpg`;
+
+                try {
+                    const response = await fetch(src, { method: 'HEAD' });
+                    if (response.ok) {
+                        const img = document.createElement('img');
+                        img.src = src;
+                        img.className = 'slide-image';
+                        img.alt = `Slide ${i}`;
+                        img.loading = 'lazy';
+                        slideContainer.appendChild(img);
+                        loadedCount++;
+                    } else if (loadedCount > 0 && i > loadedCount + 10) {
+                        // Stop trying after 10 consecutive misses
+                        break;
+                    }
+                } catch (e) {
+                    console.error("Error loading slide", src);
+                }
+            }
+        }
+
+        loadSlides();
+
+        // Setup Audio Playlist & Player
+        const playlistFiles = [
+            { title: "Brief Overview", file: "The_Three_Room_Continuous_Church_Ecosystem.m4a", type: "audio" },
+            { title: "Deep Dive", file: "The_Three_Room_Continuous_Church_Blueprint.m4a", type: "audio" },
+            { title: "Debate", file: "Three-Room_Church_Ecosystem_or_Marketplace.m4a", type: "audio" }
+        ];
+
+        const playlistContainer = document.getElementById('playlist');
+        const player = document.getElementById('media-player');
+        const nowPlayingTitle = document.getElementById('now-playing-title');
+
+        function playMedia(item, button) {
+            // Update active state
+            document.querySelectorAll('.playlist-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            // Set source
+            player.src = `./media/${item.file}`;
+
+            nowPlayingTitle.innerHTML = `
+                <svg class="w-5 h-5 mr-2 animate-pulse text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                Now Playing: ${item.title}
+            `;
+
+            player.play();
+        }
+
+        playlistFiles.forEach(item => {
+            const btn = document.createElement('button');
+            btn.className = 'playlist-btn';
+
+            const icon = '<svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd"></path></svg>';
+
+            btn.innerHTML = `<span class="media-icon">${icon}</span> <span class="truncate pr-2">${item.title}</span>`;
+
+            btn.addEventListener('click', () => playMedia(item, btn));
+            playlistContainer.appendChild(btn);
+        });
+    </script>
+</body>
+
+</html>
